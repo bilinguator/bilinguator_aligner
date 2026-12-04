@@ -1792,7 +1792,7 @@ function dotAmbiguousYos (switchMode, quiet = false) {
         escapeUnambiguousYes();
         document.getElementById('regex-checkbox').checked = true;
         replaceInput.dataset.mode = 'yoditor'
-        sidebarMessage.innerText = 'Unambiguous Е / е letters are tagged as <Е> / <е>. ☝️';
+        sidebarMessage.innerText = '☝️ Unambiguous dotless letters are tagged as <Е> and <е>. They are untagged right after dotting is stopped.';
         document.getElementById('replace-input').value = 'ё';
         
         dotUnambiguousYosButton.innerText = 'Stop dotting ambiguous Ё’s';
