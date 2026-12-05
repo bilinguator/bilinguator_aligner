@@ -4,7 +4,14 @@ chcp 65001 >nul
 set "UV_HTTP_TIMEOUT=300"
 set "UV_HTTP_RETRIES=15"
 
-set "REPO_API_URL=https://api.github.com/repos/bilinguator/bilinguator_aligner/zipball"
+set "BASE_API_URL=https://api.github.com/repos/bilinguator/bilinguator_aligner/zipball"
+set "RELEASE_VER=%~1"
+if defined RELEASE_VER (
+    set "REPO_API_URL=%BASE_API_URL%/%RELEASE_VER%"
+) else (
+    set "REPO_API_URL=%BASE_API_URL%"
+)
+
 set "APP_DIR=%USERPROFILE%\bilinguator_aligner"
 set "VENV_DIR=%APP_DIR%\bilinguator_aligner"
 set "BIN_DIR=%USERPROFILE%\.local\bin"
