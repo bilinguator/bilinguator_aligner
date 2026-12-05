@@ -1,6 +1,7 @@
 [![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fbilinguator%2Fbilinguator_aligner%2Fmain%2Fpyproject.toml)](https://github.com/bilinguator/bilinguator_aligner/blob/main/pyproject.toml)
 [![License](https://img.shields.io/github/license/bilinguator/bilinguator_aligner)](https://github.com/bilinguator/bilinguator_aligner/blob/main/LICENSE)
 [![Commit Activity](https://img.shields.io/github/commit-activity/m/bilinguator/bilinguator_aligner)](https://github.com/bilinguator/bilinguator_aligner/pulse)
+[![Ruff CI](https://github.com/bilinguator/bilinguator_aligner/actions/workflows/ruff.yml/badge.svg)](https://github.com/bilinguator/bilinguator_aligner/actions/workflows/ruff.yml)
 
 <img src="static/img_for_readme/banner.png" alt="Bilingual mode" height="100%"/>
 

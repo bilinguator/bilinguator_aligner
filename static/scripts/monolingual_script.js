@@ -1801,7 +1801,7 @@ function dotAmbiguousYos (switchMode, quiet = false) {
     
     if (switchMode === false) {
         const message = quiet ? null : 'Removing unambiguous Е’s tags…';
-        unescapeUnambiguousYes(quiet);
+        unescapeUnambiguousYes(message);
         replaceInput.removeAttribute('data-mode');
         dotUnambiguousYosButton.innerText = 'Dot ambiguous Ё’s';
         sidebarMessage.innerText = '';
