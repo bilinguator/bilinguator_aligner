@@ -1294,6 +1294,13 @@
             });
         }
 
+        const panelButtonAbout = document.getElementById('panel-button-about');
+        if (panelButtonAbout) {
+            panelButtonAbout.addEventListener('click', () => {
+                window.open('https://github.com/bilinguator/bilinguator_aligner', '_blank');
+            });
+        }
+
         const panelButtonSettings = document.querySelector('#panel-button-settings');
         if (panelButtonSettings) {
             panelButtonSettings.addEventListener('click', () => {
