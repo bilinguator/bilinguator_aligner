@@ -15,9 +15,9 @@ def get_alphabet (lang='en', all_scripts=False):
     
     for l in ['ja', 'zh']:
         if lang == l:
-            file = open(f'{SCRIPT_DIRECTORY}/alphabets/{l}.txt', 'r', encoding='UTF-8')
-            content = file.read()
-            file.close()
+            with open(f'{SCRIPT_DIRECTORY}/alphabets/{l}.txt', 'r', encoding='UTF-8') as file:
+                content = file.read()
+
             return set(content)
     
     alphabets = {
@@ -90,7 +90,7 @@ def get_alphabet (lang='en', all_scripts=False):
         # Chechen Arabic Script 1910
         'ce.arabic1910': 'ڥڤڭڮژچيهونملكقفغعظطضصشسرذدخحجثتبا',
         # Chechen Arabic Script 1922
-        'ce.arabic1910': 'آبﮃچدهفگﻫعاىىکڤلمناو̃يۇفرسشتاوۇوووخحذجڥࢰغݗڗطق',
+        'ce.arabic1922': 'آبﮃچدهفگﻫعاىىکڤلمناو̃يۇفرسشتاوۇوووخحذجڥࢰغݗڗطق',
         # Chechen Latin Script 1925-1938
         'ce.latin1925': 'AÄBCČDEFGHIJKLMNŊOÖPQRSŠTUÜVXX̌YZŽ',
         # Chechen Latin Script 1991
@@ -118,7 +118,7 @@ def get_alphabet (lang='en', all_scripts=False):
         # Chuvash Cyrillyc Script
         'cv': 'АӐБВГДЕЁӖЖЗИЙКЛМНОПРСҪТУӲФХЦЧШЩЪЫЬЭЮЯ',
         # Chuvash Latin Script
-        'cv': 'AĂBCÇDЕĔFGHIJKLMNOPRSŞŠTUÜWZŽӘ',
+        'cv.latin': 'AĂBCÇDЕĔFGHIJKLMNOPRSŞŠTUÜWZŽӘ',
         # Welsh
         'cy': 'ABCDEFGHIJLMNOPRSTUWYÂÊÎÔÛŴŶ',
         # Danish
@@ -216,7 +216,7 @@ def get_alphabet (lang='en', all_scripts=False):
         # Javanese Javanese Script
         'jv': 'ꦟꦕꦠꦞꦹꦯꦊꦝꦘꦒꦎꦢꦓꦍꦧꦰꦈꦷꦦꦗꦀꦬꦋꦣꦿꦙꦂꦫꦁꦻꦛ꧀ꦨꦪꦾꦏꦔꦖꦡꦜꦇꦮꦐꦚꦤꦉꦸꦲꦥꦺꦩꦭꦌꦑꦄꦆꦴꦶꦱꦽꦼ',
         # Javanese English Script
-        'jv': 'ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈ',
+        'jv.english': 'ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈ',
         # Georgian
         'ka': 'აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ',
         # Georgian Asomtavruli Script
@@ -474,7 +474,7 @@ def get_alphabet (lang='en', all_scripts=False):
     }
 
     if all_scripts:
-        result = dict()
+        result = {}
         for key, value in alphabets.items():
             if key == lang or key.startswith(f'{lang}.'):
                 result[key] = set(value)

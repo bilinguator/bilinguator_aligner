@@ -1,10 +1,9 @@
+import base64
 import os
 import re
-import base64
-from datetime import datetime
 import shutil
 import zipfile
-
+from datetime import datetime
 
 SCRIPT_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
@@ -32,41 +31,56 @@ def save_bilingual_txt(text1, text2, book_address):
         file.write(bilingual_text)
 
 
+def _find_image_file(pics_folder, img_index):
+    if not pics_folder:
+        return ''
+    for ext in ('.png', '.jpg', '.jpeg', '.gif', '.webp'):
+        candidate = os.path.join(pics_folder, f'{img_index}{ext}')
+        if os.path.isfile(candidate):
+            return candidate
+    return ''
 
-def save_bilingual_fb2(text1, text2, output_file_address, 
-                       cover_address='', pics_folder='', 
+
+def _clean_header_part(raw_line):
+    cleaned = raw_line.replace('<h1>', '').replace('</h1>', '').replace('<delimiter>', '').strip()
+    return '' if cleaned == '<delimiter>' else cleaned
+
+
+def save_bilingual_fb2(text1, text2, output_file_address,
+                       cover_address='', pics_folder='',
                        src_lang='', lang='', book_id=''):
 
     output_directory = os.path.dirname(output_file_address)
     if output_directory and not os.path.isdir(output_directory):
-        raise Exception(f'Directory {output_directory} not found!')
+        raise FileNotFoundError(f'Directory {output_directory} not found!')
 
     text_array1 = re.split(r'[\r]*[\n]+', text1)
     text_array2 = re.split(r'[\r]*[\n]+', text2)
 
-    # text extraction from <h1> tags
-    author1 = text_array1[0].replace('<h1>', '').replace('</h1>', '').strip()
-    author2 = text_array2[0].replace('<h1>', '').replace('</h1>', '').strip() if len(text_array2) > 0 else ''
+    author1 = _clean_header_part(text_array1[0]) if len(text_array1) > 0 else ''
+    author2 = _clean_header_part(text_array2[0]) if len(text_array2) > 0 else ''
 
-    title1 = text_array1[1].replace('<h1>', '').replace('</h1>', '').strip() if len(text_array1) > 1 else ''
-    title2 = text_array2[1].replace('<h1>', '').replace('</h1>', '').strip() if len(text_array2) > 1 else ''
+    raw_title1 = text_array1[1] if len(text_array1) > 1 else ''
+    raw_title2 = text_array2[1] if len(text_array2) > 1 else ''
 
-    title1 = title1.split('<delimiter>')[0]
-    title2 = title2.split('<delimiter>')[0]
+    title1 = _clean_header_part(raw_title1.split('<delimiter>')[0])
+    title2 = _clean_header_part(raw_title2.split('<delimiter>')[0])
 
-    title_rest1 = text_array1[1].split('<delimiter>')[1] if '<delimiter>' in text_array1[1] else ''
-    title_rest2 = text_array2[1].split('<delimiter>')[1] if '<delimiter>' in text_array2[1] else ''
+    title_rest1_raw = raw_title1.split('<delimiter>', 1)[1].strip() if '<delimiter>' in raw_title1 else ''
+    title_rest2_raw = raw_title2.split('<delimiter>', 1)[1].strip() if '<delimiter>' in raw_title2 else ''
 
-    title_rest1 = f'<p xml:lang="{lang}">{title_rest1}</p>' if title_rest1 else ''
-    title_rest2 = f'<p xml:lang="{src_lang}">{title_rest2}</p>' if title_rest2 else ''
+    title_rest1 = f'<p xml:lang="{lang}">{title_rest1_raw}</p>' if title_rest1_raw else ''
+    title_rest2 = f'<p xml:lang="{src_lang}">{title_rest2_raw}</p>' if title_rest2_raw else ''
 
     titles_couple = f'{title1} / {title2}' if title1 and title2 else (title1 or title2)
     authors_couple = f'{author1} / {author2}' if author1 and author2 else (author1 or author2)
 
+    has_cover = bool(cover_address and os.path.isfile(cover_address))
+    coverpage_xml = '<coverpage><image l:href="#cover"/></coverpage>\n        ' if has_cover else ''
+
     now = datetime.now()
     date_str = now.strftime('%m.%d.%Y')
     year_str = now.strftime('%Y')
-
 
     fb_content = f"""<?xml version="1.0" encoding="UTF-8"?>
 <FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
@@ -74,8 +88,7 @@ def save_bilingual_fb2(text1, text2, output_file_address,
     <title-info>
         <author><nickname>{authors_couple}</nickname></author>
         <book-title>{titles_couple}</book-title>
-        <coverpage><image l:href="#cover"/></coverpage>
-        <lang>{lang}</lang>
+        {coverpage_xml}<lang>{lang}</lang>
         <src-lang>{src_lang}</src-lang>
     </title-info>
     <document-info>
@@ -97,56 +110,67 @@ def save_bilingual_fb2(text1, text2, output_file_address,
     <p>{titles_couple}</p>
 </title>
 """
-    
-    if titles_couple:
-        fb_content += f"""<section>
-    {title_rest1}
-    {title_rest2}
-</section>
-"""
 
-    img_count = 0
+    if title_rest1 or title_rest2:
+        fb_content += '<section>\n'
+        if title_rest1:
+            fb_content += f'    {title_rest1}\n'
+        if title_rest2:
+            fb_content += f'    {title_rest2}\n'
+        fb_content += '</section>\n'
+
+    referenced_images = {}
     section_opened = False
-    
+
     max_len = max(len(text_array1), len(text_array2))
     for i in range(2, max_len):
-        # Read lines and clean from delimiters
         line1 = text_array1[i].replace('<delimiter>', '\n').strip() if i < len(text_array1) else ''
         line2 = text_array2[i].replace('<delimiter>', '\n').strip() if i < len(text_array2) else ''
 
         if not line1 and not line2:
             continue
 
-        # Check if it is heading
         is_h1 = '<h1>' in line1 or '<h1>' in line2
-        
+
         if is_h1:
             clean_l1 = line1.replace('<h1>', '').replace('</h1>', '').strip()
             clean_l2 = line2.replace('<h1>', '').replace('</h1>', '').strip()
-            
+
+            heading_img_matches = re.findall(r'<img(\d+)>', f'{clean_l1} {clean_l2}')
+            clean_l1 = re.sub(r'<img\d+>', '', clean_l1).strip(' /')
+            clean_l2 = re.sub(r'<img\d+>', '', clean_l2).strip(' /')
+
+            heading_title = f'{clean_l1} / {clean_l2}' if clean_l1 and clean_l2 else (clean_l1 or clean_l2)
+
             if section_opened:
                 fb_content += '</section>\n'
-            
-            # Add tags <title><p> ... </p></title>
-            fb_content += f'<section>\n<title><p>{clean_l1} / {clean_l2}</p></title>\n<empty-line/>\n'
+
+            fb_content += '<section>\n'
+            if heading_title:
+                fb_content += f'<title><p>{heading_title}</p></title>\n<empty-line/>\n'
             section_opened = True
+
+            for img_index in heading_img_matches:
+                pic_path = _find_image_file(pics_folder, img_index)
+                if pic_path:
+                    referenced_images[img_index] = pic_path
+                    fb_content += f'<p><image l:href="#{img_index}"/></p>\n<empty-line/>\n'
+
             continue
 
         if not section_opened:
             fb_content += '<section>\n'
             section_opened = True
 
-        # Images processing
-        if '<img' in line1 or '<img' in line2:
-            target_line = line1 if '<img' in line1 else line2
-            match = re.search(r'<img(\d+)>', target_line)
-            if match:
-                img_index = match.group(1)
-                fb_content += f'<p><image l:href="#{img_index}"/></p>\n<empty-line/>\n'
-                img_count += 1
+        img_matches = re.findall(r'<img(\d+)>', f'{line1} {line2}')
+        if img_matches:
+            for img_index in img_matches:
+                pic_path = _find_image_file(pics_folder, img_index)
+                if pic_path:
+                    referenced_images[img_index] = pic_path
+                    fb_content += f'<p><image l:href="#{img_index}"/></p>\n<empty-line/>\n'
             continue
 
-        # Regular paragraphs
         if line1:
             fb_content += f'<p xml:lang="{lang}">{line1}</p>\n'
         if line2:
@@ -154,38 +178,30 @@ def save_bilingual_fb2(text1, text2, output_file_address,
 
         fb_content += '<empty-line/>\n'
 
-    # Close section/body tags
     if section_opened:
         fb_content += '</section>\n'
     fb_content += '</body>\n'
 
-    # Style-related replacements
     fb_content = fb_content.replace('<i>', '<emphasis>').replace('</i>', '</emphasis>')
     fb_content = fb_content.replace('<b>', '<strong>').replace('</b>', '</strong>')
-    fb_content = fb_content.replace("<p></p>\n", "")
+    fb_content = fb_content.replace('<p></p>\n', '')
 
-    # Binaries of images
-    cover_base64 = ''
-    if os.path.exists(cover_address):
+    if has_cover:
+        cover_mime = 'image/png'
         with open(cover_address, 'rb') as f:
             cover_base64 = base64.b64encode(f.read()).decode('utf-8')
+        fb_content += f'<binary id="cover" content-type="{cover_mime}">{cover_base64}</binary>\n'
 
-    pictures_xml = ""
-    if img_count > 0:
-        for i in range(1, img_count + 1):
-            pic_path = os.path.join(pics_folder, f'{i}.png')
-            if os.path.exists(pic_path):
-                with open(pic_path, 'rb') as f:
-                    encoded_pic = base64.b64encode(f.read()).decode('utf-8')
-                    pictures_xml += f'<binary id="{i}" content-type="image/png">{encoded_pic}</binary>\n'
+    for img_index, pic_path in referenced_images.items():
+        pic_mime = 'image/png'
+        with open(pic_path, 'rb') as f:
+            encoded_pic = base64.b64encode(f.read()).decode('utf-8')
+        fb_content += f'<binary id="{img_index}" content-type="{pic_mime}">{encoded_pic}</binary>\n'
 
-    fb_content += f'<binary id="cover" content-type="image/png">{cover_base64}</binary>\n'
-    fb_content += f'{pictures_xml}</FictionBook>'
+    fb_content += '</FictionBook>'
 
-    # Wright in file
     with open(output_file_address, 'w', encoding='utf-8') as f:
         f.write(fb_content)
-
 
 
 def save_bilingual_epub(text1, text2, output_file_address, 
@@ -197,7 +213,7 @@ def save_bilingual_epub(text1, text2, output_file_address,
         
     output_directory = os.path.dirname(output_file_address)
     if output_directory and not os.path.isdir(output_directory):
-        raise Exception(f'Directory {output_directory} not found!')
+        raise FileNotFoundError(f'Directory {output_directory} not found!')
 
     text_array1 = re.split(r'[\r]*[\n]+', text1)
     text_array2 = re.split(r'[\r]*[\n]+', text2)
@@ -215,17 +231,13 @@ def save_bilingual_epub(text1, text2, output_file_address,
     title_rest2 = parts2[1] if len(parts2) > 1 else ''
 
     authors_couple = ''
-    author_title = ''
 
     if author1 != '<delimiter>' and author2 != '<delimiter>':
         authors_couple = f'{author1} / {author2}'
-        author_title = f'<p>{authors_couple}</p>'
     elif author1 != '<delimiter>' and author2 == '<delimiter>':
         authors_couple = author1
-        author_title = f'<p>{authors_couple}</p>'
     elif author1 == '<delimiter>' and author2 != '<delimiter>':
         authors_couple = author2
-        author_title = f'<p>{authors_couple}</p>'
 
     h1_array = []
     min_len = min(count_text1 := len(text_array1), len(text_array2))

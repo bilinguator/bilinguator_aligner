@@ -1,9 +1,8 @@
 import os
 import re
-from tqdm import tqdm
 from pathlib import Path
-from lingtrain_aligner import splitter, aligner, resolver, reader, vis_helper
 
+from lingtrain_aligner import aligner, reader, resolver, splitter, vis_helper
 
 SCRIPT_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
@@ -133,7 +132,7 @@ def prepare_database(splitted: dict, db_path: str, lang1: str, lang2: str) -> No
     if os.path.isfile(db_path):
         os.unlink(db_path)
 
-    route = 'translation' if 'translation' in splitted.keys() else 'to'
+    route = 'translation' if 'translation' in splitted else 'to'
     
     aligner.fill_db(
         db_path,
@@ -242,7 +241,7 @@ def get_aligned_sentences(db_path: str, splitted: dict) -> dict:
         key "to": list of str - text 2 sentences.
     """
 
-    paragraphs, delimeters, metas, sent_counter = reader.get_paragraphs(
+    paragraphs, _delimeters, _metas, _sent_counter = reader.get_paragraphs(
         db_path, direction='to'
     )
     

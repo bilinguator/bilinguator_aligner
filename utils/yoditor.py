@@ -1,7 +1,7 @@
 import os
 import re
-from tqdm import tqdm
 
+from tqdm import tqdm
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 YO_SURE_PATH = os.path.join(SCRIPT_DIR, 'yobase/yo_sure.txt')
@@ -11,14 +11,13 @@ YE_SURE_PATH = os.path.join(SCRIPT_DIR, 'yobase/ye_sure.txt')
 YE_SURE_FIRST_WORDS_PATH = os.path.join(SCRIPT_DIR, 'yobase/ye_sure_first_words.txt')
 YO_SURE_COMPOUND_PATH = os.path.join(SCRIPT_DIR, 'yobase/yo_sure_compound.txt')
 SENTENCE_ENDS = r'.,!?;–—…'
-AFTER_WORD = SENTENCE_ENDS + ' '
 
 
 assert os.path.isfile(YO_SURE_PATH), \
-    f'\nFile with words always spelled with the <Ё> letter not found!' + \
+    '\nFile with words always spelled with the <Ё> letter not found!' + \
     f'\nФайл со словами, которые всегда пишутся с буквой <Ё>, не найден!\n\033[1m{YO_SURE_PATH}\033[0m'
 assert os.path.isfile(YO_UNSURE_PATH), \
-    f'\nFile with words not always spelled with the <Ё> letter not found!' + \
+    '\nFile with words not always spelled with the <Ё> letter not found!' + \
     f'\nФайл со словами, которые не всегда пишутся с буквой <Ё>, не найден!\n\033[1m{YO_UNSURE_PATH}\033[0m'
 
 
@@ -56,7 +55,7 @@ def get_words_with_ye(text: str) -> str:
     """
 
     text_words = re.findall(r'\b\w+\b', text.lower())
-    return set([word for word in text_words if 'е' in word])
+    return {word for word in text_words if 'е' in word}
 
 
 def yobase_text_intersection(yobase: list[str], text: str) -> list:
@@ -85,10 +84,11 @@ def recover_yo_sure_compound_adjective(text: str) -> str:
     """
 
     for word in yo_sure_compound:
-        for word in (word.lower(), word.upper(), word.capitalize()):
-            word_with_ye = word.replace('ё', 'е').replace('Ё', 'Е')
-            regex = rf'\b{word_with_ye}-\w+[{AFTER_WORD}]'
-            text = replace_by_regex(text, regex, word_with_ye, word)
+        for w in (word.lower(), word.upper(), word.capitalize()):
+            word_with_ye = w.replace('ё', 'е').replace('Ё', 'Е')
+            regex = rf'\b{word_with_ye}-\w+\b'
+            print(regex)
+            text = replace_by_regex(text, regex, word_with_ye, w)
 
     return text
 

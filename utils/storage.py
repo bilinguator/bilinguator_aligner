@@ -1,9 +1,8 @@
+import hashlib
+import json
 import os
 from datetime import datetime
-import json
-import hashlib
 from pathlib import Path
-
 
 SCRIPT_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 PROJECTS_DIRECTORY = os.path.normpath(f'{SCRIPT_DIRECTORY}/../static/storage')
@@ -60,14 +59,6 @@ def project_hash(path1, path2):
     digest = hashlib.sha256(combined.encode('utf-8')).hexdigest()
 
     return digest[:8]
-
-
-def add_project_directory(path1, path2):
-    hash = project_hash(path1, path2)
-
-    project_dir = f'{STORAGE_DIRECTORY}/{hash}'
-    if not os.path.isdir(project_dir):
-        os.mkdir(project_dir)
 
 
 def add_project_to_json(path1, path2, return_projects=False):
