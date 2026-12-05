@@ -4,7 +4,14 @@ set -e
 export UV_HTTP_TIMEOUT=300
 export UV_HTTP_RETRIES=15
 
-REPO_API_URL="https://api.github.com/repos/bilinguator/bilinguator_aligner/zipball"
+BASE_API_URL="https://api.github.com/repos/bilinguator/bilinguator_aligner/zipball"
+RELEASE_VER="${1:-}"
+if [ -n "$RELEASE_VER" ]; then
+    REPO_API_URL="${BASE_API_URL}/${RELEASE_VER}"
+else
+    REPO_API_URL="$BASE_API_URL"
+fi
+
 APP_DIR="$HOME/bilinguator_aligner"
 VENV_DIR="$APP_DIR/bilinguator_aligner"
 BIN_DIR="$HOME/.local/bin"
