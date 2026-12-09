@@ -6,6 +6,7 @@ The application is running on Python **3.10**.
 
 | OS | Version | Status |
 | :--- | :--- | :--- |
+| Windows | 10: 22H2 |  ✅ Passed |
 | Windows | 11: 25H2 |  ✅ Passed |
 | macOS | Tahoe 26.7.3 |  ✅ Passed |
 | Ubuntu | 22.04.3 LTS | ✅ Passed |
