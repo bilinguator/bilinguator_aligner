@@ -542,7 +542,7 @@ function setSelectionRange(textarea, selectionStart, selectionEnd) {
 
 function search (searchString, isRegex) {
     if (!searchString) {
-        searchString = document.querySelector('#search-input').value;
+        searchString = document.getElementById('search-input').value;
 
         if (!searchString) {
             return;
@@ -701,7 +701,7 @@ function replaceAll (searchString, replacementString, isRegex, withConfirmation 
     }
     
     if (replacementString === undefined) {
-        replacementString = document.querySelector('#replace-input').value;
+        replacementString = document.getElementById('replace-input').value;
     }
     
     const currentPosition = getCurretPosition();
@@ -1827,10 +1827,10 @@ function mojify () {
         data: JSON.stringify({
             text1: getCurrentTextFromBilingualMode('left'),
             text2: getCurrentTextFromBilingualMode('right'),
-            text1_path: document.querySelector('#book-address-left').value,
-            text2_path: document.querySelector('#book-address-right').value,
-            lang1: document.querySelector('#languages-dropdown-list-left').value,
-            lang2: document.querySelector('#languages-dropdown-list-right').value
+            text1_path: document.getElementById('book-address-left').value,
+            text2_path: document.getElementById('book-address-right').value,
+            lang1: document.getElementById('languages-dropdown-list-left').value,
+            lang2: document.getElementById('languages-dropdown-list-right').value
         }),
         success: function (response) {
             text1 = response['text1'].split('\n');

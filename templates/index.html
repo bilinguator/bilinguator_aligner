@@ -144,10 +144,10 @@
 
 
     function makeScrollToTopArrowFunctional () {
-        let scrollToTopArrow = document.querySelector('#panel-button-scroll_to_top_arrow');
+        let scrollToTopArrow = document.getElementById('panel-button-scroll_to_top_arrow');
     
         if (scrollToTopArrow) {
-            document.querySelector('#panel-button-scroll_to_top_arrow').addEventListener('click', () => {
+            document.getElementById('panel-button-scroll_to_top_arrow').addEventListener('click', () => {
                 const mode = getMode();
                 if (mode === 2) {
                     window.scrollTo(0, 0)
@@ -186,7 +186,7 @@
             closeExplorer('both');
         }
 
-        const bookAddress = document.querySelector('#book-address-' + side);
+        const bookAddress = document.getElementById('book-address-' + side);
 
         const isWindows = window.navigator.userAgent.includes('Windows');
         const pathSep = isWindows ? '\\' : '/';
@@ -238,7 +238,7 @@
         }
 
         if (!bookmark) {
-            bookmark = document.querySelector('#paragraph-index-left').value;
+            bookmark = document.getElementById('paragraph-index-left').value;
         }
 
         if (bookmark.toString() !== parseInt(bookmark).toString()) {
@@ -253,8 +253,8 @@
             return;
         }
 
-        const bookAddressLeft = document.querySelector('#book-address-left').value;
-        const bookAddressRight = document.querySelector('#book-address-right').value;
+        const bookAddressLeft = document.getElementById('book-address-left').value;
+        const bookAddressRight = document.getElementById('book-address-right').value;
 
         $.ajax({
             url: '/set_bookmark',
@@ -266,8 +266,8 @@
             data: JSON.stringify({
                 text1_path: bookAddressLeft,
                 text2_path: bookAddressRight,
-                lang1: document.querySelector('#languages-dropdown-list-left').value,
-                lang2: document.querySelector('#languages-dropdown-list-right').value,
+                lang1: document.getElementById('languages-dropdown-list-left').value,
+                lang2: document.getElementById('languages-dropdown-list-right').value,
                 bookmark: bookmark,
             }),
             success: function (response) {
@@ -283,8 +283,8 @@
 
 
     function unsetBookmark (bookAddressLeft = null, bookAddressRight = null) {
-        bookAddressLeft = bookAddressLeft ? bookAddressLeft : document.querySelector('#book-address-left').value;
-        bookAddressRight = bookAddressRight ? bookAddressRight : document.querySelector('#book-address-right').value;
+        bookAddressLeft = bookAddressLeft ? bookAddressLeft : document.getElementById('book-address-left').value;
+        bookAddressRight = bookAddressRight ? bookAddressRight : document.getElementById('book-address-right').value;
 
         $.ajax({
             url: '/unset_bookmark',
@@ -310,8 +310,8 @@
 
 
     function removeIllustrations (bookAddressLeft = null, bookAddressRight = null) {
-        bookAddressLeft = bookAddressLeft ? bookAddressLeft : document.querySelector('#book-address-left').value;
-        bookAddressRight = bookAddressRight ? bookAddressRight : document.querySelector('#book-address-right').value;
+        bookAddressLeft = bookAddressLeft ? bookAddressLeft : document.getElementById('book-address-left').value;
+        bookAddressRight = bookAddressRight ? bookAddressRight : document.getElementById('book-address-right').value;
 
         $.ajax({
             url: '/remove_illustrations',
@@ -339,7 +339,7 @@
         const hasFileChanged = isAnyFileChanged();
         
         if (!hasFileChanged || (hasFileChanged && confirm(changesNotSavedMessage))) {
-            const bookAddress = document.querySelector('#book-address-' + side);
+            const bookAddress = document.getElementById('book-address-' + side);
             bookAddress.value = path;
     
             const leftFileFound = side === 'left' ? 'true' : sessionStorage['leftFileFound'];
@@ -381,7 +381,7 @@
                     const side = button.id.endsWith('left') ? 'left' : 'right';
                     
                     if (sessionStorage[side + 'FileFound'] !== 'false') {
-                        const bookAddressOld = document.querySelector('#book-address-' + side);
+                        const bookAddressOld = document.getElementById('book-address-' + side);
         
                         bookAddressOld.value = rootFolder;
                         
@@ -506,10 +506,10 @@
 
         if (!queryParameters) {
             queryParameters = {
-                text1_path: document.querySelector('#book-address-left').value,
-                text2_path: document.querySelector('#book-address-right').value,
-                lang1: document.querySelector('#languages-dropdown-list-left').value,
-                lang2: document.querySelector('#languages-dropdown-list-right').value,
+                text1_path: document.getElementById('book-address-left').value,
+                text2_path: document.getElementById('book-address-right').value,
+                lang1: document.getElementById('languages-dropdown-list-left').value,
+                lang2: document.getElementById('languages-dropdown-list-right').value,
            }
         }
 
@@ -582,7 +582,7 @@
             return;
         }
 
-        const bookAddress = document.querySelector('#book-address-' + side).value;
+        const bookAddress = document.getElementById('book-address-' + side).value;
 
         $.ajax({
             url: '/save_book',
@@ -616,7 +616,7 @@
                 data['text'+index] = sessionStorage['text'+index]
 
                 const side = index === '1' ? 'left' : 'right';
-                data['text'+index+'_path'] = document.querySelector('#book-address-' + side).value;
+                data['text'+index+'_path'] = document.getElementById('book-address-' + side).value;
             }
         });
 
@@ -659,14 +659,14 @@
         const hasFileChanged = isAnyFileChanged();
         
         if (!hasFileChanged || (hasFileChanged && confirm(changesNotSavedMessage))) {
-            const bookAddressLeft = document.querySelector('#book-address-left');
-            const bookAddressRight = document.querySelector('#book-address-right');
+            const bookAddressLeft = document.getElementById('book-address-left');
+            const bookAddressRight = document.getElementById('book-address-right');
     
             queryParameters = {
                 text1_path: bookAddressRight.value,
                 text2_path: bookAddressLeft.value,
-                lang1: document.querySelector('#languages-dropdown-list-right').value,
-                lang2: document.querySelector('#languages-dropdown-list-left').value,
+                lang1: document.getElementById('languages-dropdown-list-right').value,
+                lang2: document.getElementById('languages-dropdown-list-left').value,
                 page: getCurrentPage(),
             }
 
@@ -686,7 +686,7 @@
 
     if (document.querySelector('.paragraph')) {
         function activateSwapButton () {
-            const swapButton = document.querySelector('#panel-button-swap');
+            const swapButton = document.getElementById('panel-button-swap');
             swapButton.addEventListener('click', swapTexts);
         }
     
@@ -701,13 +701,13 @@
             return;
         }
 
-        const bookPanelSaveButton = document.querySelector('#save-book-panel-button-' + side);
+        const bookPanelSaveButton = document.getElementById('save-book-panel-button-' + side);
         
         if (bookPanelSaveButton.classList.contains('book-panel-button-disabled')) {
             bookPanelSaveButton.classList.remove('book-panel-button-disabled')
         }
 
-        const footerSaveButton = document.querySelector('#panel-button-save');
+        const footerSaveButton = document.getElementById('panel-button-save');
 
         if (footerSaveButton && footerSaveButton.classList.contains('panel-button-disabled')) {
             footerSaveButton.classList.remove('panel-button-disabled');
@@ -722,13 +722,13 @@
             return;
         }
 
-        const bookPanelSaveButton = document.querySelector('#save-book-panel-button-' + side);
+        const bookPanelSaveButton = document.getElementById('save-book-panel-button-' + side);
         
         if (!bookPanelSaveButton.classList.contains('book-panel-button-disabled')) {
             bookPanelSaveButton.classList.add('book-panel-button-disabled')
         }
 
-        const footerSaveButton = document.querySelector('#panel-button-save');
+        const footerSaveButton = document.getElementById('panel-button-save');
 
         const isNoAnyChangedFile = !isAnyFileChanged();
         const isFooterSaveButtonEnabled = footerSaveButton && !footerSaveButton.classList.contains('panel-button-disabled')
@@ -793,13 +793,13 @@
             });
         });
         
-        if (document.querySelector('#panel-button-save')) {
-            document.querySelector('#panel-button-save').addEventListener('click', () => {
+        if (document.getElementById('panel-button-save')) {
+            document.getElementById('panel-button-save').addEventListener('click', () => {
                 saveBook('both');
             });
 
             if (getMode() === 2) {
-                document.querySelector('#panel-button-save').addEventListener('contextmenu', (event) => {
+                document.getElementById('panel-button-save').addEventListener('contextmenu', (event) => {
                     event.preventDefault();
                     saveAssets();
                 });
@@ -819,7 +819,7 @@
     function setSaveBookButtonsStates () {
         ['left', 'right'].forEach((side) => {
             if (sessionStorage[side + 'FileFound'] !== 'true') {
-                let closeBookButton = document.querySelector('#close-book-button-' + side);
+                let closeBookButton = document.getElementById('close-book-button-' + side);
 
                 if (!closeBookButton.classList.contains('book-panel-button-disabled')) {
                     closeBookButton.classList.add('book-panel-button-disabled');
@@ -848,7 +848,7 @@
         const monolingualParagraph = document.getElementById('monolingual-paragraph');
 
         if (!lang) {
-            lang = document.querySelector('#languages-dropdown-list-' + side).value;
+            lang = document.getElementById('languages-dropdown-list-' + side).value;
         }
 
         if (paragraphs.length !== 0) {
@@ -879,7 +879,7 @@
 
     function makeLanguagesDropdownListsFunctional () {
         ['left', 'right'].forEach((side) => {
-            const languagesDropdownList = document.querySelector('#languages-dropdown-list-' + side);
+            const languagesDropdownList = document.getElementById('languages-dropdown-list-' + side);
             languagesDropdownList.addEventListener('change', () => {
                 setLanguageForParagraphs(side);
                 const langParamName = 'lang' + (side === 'left' ? '1' : '2');
@@ -1105,7 +1105,7 @@
             );
 
             if (!targetParagraphIndex) {
-                targetParagraphIndex = document.querySelector('#paragraph-index-left').value;
+                targetParagraphIndex = document.getElementById('paragraph-index-left').value;
             }
             
             if (targetParagraphIndex.toString() !== parseInt(targetParagraphIndex).toString()) {
@@ -1301,7 +1301,7 @@
             });
         }
 
-        const panelButtonSettings = document.querySelector('#panel-button-settings');
+        const panelButtonSettings = document.getElementById('panel-button-settings');
         if (panelButtonSettings) {
             panelButtonSettings.addEventListener('click', () => {
                 openSettings(true);
@@ -1309,7 +1309,7 @@
         }
 
 
-        const mojificationButton = document.querySelector('#panel-button-mojification');
+        const mojificationButton = document.getElementById('panel-button-mojification');
         if (mojificationButton) {
             mojificationButton.addEventListener('click', () => {
                 mojify();
@@ -1381,35 +1381,35 @@
             });
         }
 
-        const panelButtonSaveDump = document.querySelector('#panel-button-backup');
+        const panelButtonSaveDump = document.getElementById('panel-button-backup');
         if (panelButtonSaveDump) {
             panelButtonSaveDump.addEventListener('click', () => {
                 backup();
             });
         }
 
-        const panelButtonSaveTxt = document.querySelector('#panel-button-save_txt');
+        const panelButtonSaveTxt = document.getElementById('panel-button-save_txt');
         if (panelButtonSaveTxt) {
             panelButtonSaveTxt.addEventListener('click', () => {
                 saveTxt();
             });
         }
 
-        const panelButtonSaveFb2 = document.querySelector('#panel-button-save_fb2');
+        const panelButtonSaveFb2 = document.getElementById('panel-button-save_fb2');
         if (panelButtonSaveFb2) {
             panelButtonSaveFb2.addEventListener('click', () => {
                 saveFb2();
             });
         }
 
-        const panelButtonSaveEpub = document.querySelector('#panel-button-save_epub');
+        const panelButtonSaveEpub = document.getElementById('panel-button-save_epub');
         if (panelButtonSaveEpub) {
             panelButtonSaveEpub.addEventListener('click', () => {
                 saveEpub();
             });
         }
 
-        const panelButtonH = document.querySelector('#panel-button-h');
+        const panelButtonH = document.getElementById('panel-button-h');
         if (panelButtonH) {
             panelButtonH.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1419,7 +1419,7 @@
             });
         }
         
-        const panelButtonB = document.querySelector('#panel-button-b');
+        const panelButtonB = document.getElementById('panel-button-b');
         if (panelButtonB) {
             panelButtonB.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1429,7 +1429,7 @@
             });
         }
         
-        const panelButtonI = document.querySelector('#panel-button-i');
+        const panelButtonI = document.getElementById('panel-button-i');
         if (panelButtonI) {
             panelButtonI.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1439,7 +1439,7 @@
             });
         }
 
-        const panelButtonDelimiter = document.querySelector('#panel-button-delimiter');
+        const panelButtonDelimiter = document.getElementById('panel-button-delimiter');
         if (panelButtonDelimiter) {
             panelButtonDelimiter.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1449,7 +1449,7 @@
             });
         }
 
-        const panelButtonSwithCase = document.querySelector('#panel-button-switch_case');
+        const panelButtonSwithCase = document.getElementById('panel-button-switch_case');
         if (panelButtonSwithCase) {
             panelButtonSwithCase.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1459,7 +1459,7 @@
             });
         }
 
-        const panelButtonInsertImage = document.querySelector('#panel-button-img');
+        const panelButtonInsertImage = document.getElementById('panel-button-img');
         if (panelButtonInsertImage) {
             panelButtonInsertImage.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1471,13 +1471,13 @@
             if (getMode() === 2) {
                 panelButtonInsertImage.addEventListener('contextmenu', (event) => {
                     event.preventDefault();
-                    const illustrationsPicker = document.querySelector('#illustrations-picker');
+                    const illustrationsPicker = document.getElementById('illustrations-picker');
                     illustrationsPicker.click();
                 });
             }
         }
 
-        const illustrationsPicker = document.querySelector('#illustrations-picker');
+        const illustrationsPicker = document.getElementById('illustrations-picker');
         if (illustrationsPicker) {
             illustrationsPicker.addEventListener('change', () => {
                 uploadIllustrations();
@@ -1487,7 +1487,7 @@
             });
         }
 
-        const panelButtonDivision = document.querySelector('#panel-button-division');
+        const panelButtonDivision = document.getElementById('panel-button-division');
         if (panelButtonDivision) {
             panelButtonDivision.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1497,7 +1497,7 @@
             });
         }
 
-        const panelButtonDivisionByDelimiter = document.querySelector('#panel-button-division_by_delimiter');
+        const panelButtonDivisionByDelimiter = document.getElementById('panel-button-division_by_delimiter');
         if (panelButtonDivisionByDelimiter) {
             panelButtonDivisionByDelimiter.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1507,7 +1507,7 @@
             });
         }
 
-        const panelButtonConcatenation = document.querySelector('#panel-button-concatenation');
+        const panelButtonConcatenation = document.getElementById('panel-button-concatenation');
         if (panelButtonConcatenation) {
             panelButtonConcatenation.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1525,7 +1525,7 @@
             });
         }
 
-        const panelButtonConcatenationSpace = document.querySelector('#panel-button-concatenation_space');
+        const panelButtonConcatenationSpace = document.getElementById('panel-button-concatenation_space');
         if (panelButtonConcatenationSpace) {
             panelButtonConcatenationSpace.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1542,7 +1542,7 @@
             });
         }
 
-        const panelButtonConcatenationDelimiter = document.querySelector('#panel-button-concatenation_delimiter');
+        const panelButtonConcatenationDelimiter = document.getElementById('panel-button-concatenation_delimiter');
         if (panelButtonConcatenationDelimiter) {
             panelButtonConcatenationDelimiter.addEventListener('mousedown', (event) => {
                 if (event.buttons === 1) {
@@ -1559,14 +1559,14 @@
             });
         }
 
-        const focusButton = document.querySelector('#panel-button-focus');
+        const focusButton = document.getElementById('panel-button-focus');
         if (focusButton) {
             focusButton.addEventListener('click', () => {
                 toCurrentPosition();
             });
         }
 
-        const bookmarkButton = document.querySelector('#panel-button-bookmark');
+        const bookmarkButton = document.getElementById('panel-button-bookmark');
         if (bookmarkButton) {
             bookmarkButton.addEventListener('click', () => {
                 setBookmark();
@@ -1584,14 +1584,14 @@
         }
 
         ['cols', 'rows'].forEach((mode) => {
-            const printColsButton = document.querySelector('#panel-button-' + mode);
+            const printColsButton = document.getElementById('panel-button-' + mode);
 
             if (printColsButton) {
                 printColsButton.addEventListener('click', () => {
                     updateTextsInSessionStorage('both');
 
-                    const lang1 = document.querySelector('#languages-dropdown-list-left').value;
-                    const lang2 = document.querySelector('#languages-dropdown-list-right').value;
+                    const lang1 = document.getElementById('languages-dropdown-list-left').value;
+                    const lang2 = document.getElementById('languages-dropdown-list-right').value;
 
                     printBilingualPDF(
                         sessionStorage.text1,
@@ -1607,14 +1607,14 @@
             }
         });
 
-        const shiftButton = document.querySelector('#panel-button-shift');
+        const shiftButton = document.getElementById('panel-button-shift');
         if (shiftButton) {
             shiftButton.addEventListener('click', () => {
                 shiftParagraphs();
             });
         }
 
-        const deleteByIndexButton = document.querySelector('#panel-button-trash');
+        const deleteByIndexButton = document.getElementById('panel-button-trash');
         if (deleteByIndexButton) {
             deleteByIndexButton.addEventListener('click', () => {
                 removeParagraphsFromTwoTexts();
@@ -1657,7 +1657,7 @@
             if (event.ctrlKey && event.shiftKey && event.code === 'KeyF' && !event.repeat) {
                 if (getMode() === 1) {
                     updateSearchFromSelection();
-                    document.querySelector('#search-input').focus();
+                    document.getElementById('search-input').focus();
                 }
             }
             
@@ -1702,7 +1702,7 @@
     function setParagraphIndex (paragraphIndex, side = 'left') {
         const mode = getMode();
         if (mode === 2) {
-            document.querySelector('#paragraph-index-' + side).value = paragraphIndex;
+            document.getElementById('paragraph-index-' + side).value = paragraphIndex;
             sessionStorage[side + 'ParagraphIndex'] = paragraphIndex;
         }
     }
@@ -1767,7 +1767,7 @@
                     setParagraphIndex(sessionStorage[side + 'ParagraphIndex'], side);
                 }
 
-                const paragraphIndex = document.querySelector('#paragraph-index-' + side);
+                const paragraphIndex = document.getElementById('paragraph-index-' + side);
                 paragraphIndex.addEventListener('input', () => {
                     sessionStorage[side + 'ParagraphIndex'] = paragraphIndex.value;
                 });

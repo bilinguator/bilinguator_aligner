@@ -224,8 +224,8 @@ function rerenderAllByTexts (paragraph = null, page = null, focus = false) {
     const splittedText1 = text1.split('\n');
     const splittedText2 = text2.split('\n');
 
-    const lang1 = document.querySelector('#languages-dropdown-list-left')?.value || '';
-    const lang2 = document.querySelector('#languages-dropdown-list-right')?.value || '';
+    const lang1 = document.getElementById('languages-dropdown-list-left')?.value || '';
+    const lang2 = document.getElementById('languages-dropdown-list-right')?.value || '';
 
     if (paragraphCouples.length < targetCount) {
         const needed = targetCount - paragraphCouples.length;
@@ -360,10 +360,10 @@ function goToPage (page) {
     queryParameters = {
         text1: sessionStorage['text1'],
         text2: sessionStorage['text2'],
-        text1_path: document.querySelector('#book-address-left').value,
-        text2_path: document.querySelector('#book-address-right').value,
-        lang1: document.querySelector('#languages-dropdown-list-left').value,
-        lang2: document.querySelector('#languages-dropdown-list-right').value,
+        text1_path: document.getElementById('book-address-left').value,
+        text2_path: document.getElementById('book-address-right').value,
+        lang1: document.getElementById('languages-dropdown-list-left').value,
+        lang2: document.getElementById('languages-dropdown-list-right').value,
         page: page,
     }
 
@@ -638,8 +638,8 @@ function swapParagraphsByButton (button, side = 'both') {
 
 function getParagraphIndexes () {
     let paragraphIndexes = [
-        document.querySelector('#paragraph-index-left').value,
-        document.querySelector('#paragraph-index-right').value,
+        document.getElementById('paragraph-index-left').value,
+        document.getElementById('paragraph-index-right').value,
     ];
 
     const isNumericIndexes = paragraphIndexes.every((paragraphIndex) => {
@@ -795,10 +795,10 @@ async function mojify () {
         data: JSON.stringify({
             text1: getCurrentTextFromBilingualMode('left'),
             text2: getCurrentTextFromBilingualMode('right'),
-            text1_path: document.querySelector('#book-address-left').value,
-            text2_path: document.querySelector('#book-address-right').value,
-            lang1: document.querySelector('#languages-dropdown-list-left').value,
-            lang2: document.querySelector('#languages-dropdown-list-right').value
+            text1_path: document.getElementById('book-address-left').value,
+            text2_path: document.getElementById('book-address-right').value,
+            lang1: document.getElementById('languages-dropdown-list-left').value,
+            lang2: document.getElementById('languages-dropdown-list-right').value
         }),
         success: function(response) {
             text1 = response['text1'].split('\n');
@@ -912,10 +912,10 @@ function saveAssets (side) {
         },
         contentType: 'application/json;charset=UTF-8',
         data: JSON.stringify({
-            text1_path: document.querySelector('#book-address-left').value,
-            text2_path: document.querySelector('#book-address-right').value,
-            lang1: document.querySelector('#languages-dropdown-list-left').value,
-            lang2: document.querySelector('#languages-dropdown-list-right').value,
+            text1_path: document.getElementById('book-address-left').value,
+            text2_path: document.getElementById('book-address-right').value,
+            lang1: document.getElementById('languages-dropdown-list-left').value,
+            lang2: document.getElementById('languages-dropdown-list-right').value,
             file_name: fileName
         }),
         success: function (response) {
@@ -978,10 +978,10 @@ function saveFb2 () {
         data: JSON.stringify({
             text1: getTextBySide('left'),
             text2: getTextBySide('right'),
-            text1_path: document.querySelector('#book-address-left').value,
-            text2_path: document.querySelector('#book-address-right').value,
-            lang1: document.querySelector('#languages-dropdown-list-left').value,
-            lang2: document.querySelector('#languages-dropdown-list-right').value,
+            text1_path: document.getElementById('book-address-left').value,
+            text2_path: document.getElementById('book-address-right').value,
+            lang1: document.getElementById('languages-dropdown-list-left').value,
+            lang2: document.getElementById('languages-dropdown-list-right').value,
             file_name: fileName
         }),
         success: function (response) {
@@ -1013,10 +1013,10 @@ function saveEpub () {
         data: JSON.stringify({
             text1: getTextBySide('left'),
             text2: getTextBySide('right'),
-            text1_path: document.querySelector('#book-address-left').value,
-            text2_path: document.querySelector('#book-address-right').value,
-            lang1: document.querySelector('#languages-dropdown-list-left').value,
-            lang2: document.querySelector('#languages-dropdown-list-right').value,
+            text1_path: document.getElementById('book-address-left').value,
+            text2_path: document.getElementById('book-address-right').value,
+            lang1: document.getElementById('languages-dropdown-list-left').value,
+            lang2: document.getElementById('languages-dropdown-list-right').value,
             file_name: fileName
         }),
         success: function (response) {
@@ -1032,7 +1032,7 @@ function saveEpub () {
 
 
 function uploadIllustrations () {
-    const illustrationsPicker = document.querySelector('#illustrations-picker');
+    const illustrationsPicker = document.getElementById('illustrations-picker');
     const files = illustrationsPicker.files;
 
     if (files.length === 0) {
@@ -1045,8 +1045,8 @@ function uploadIllustrations () {
         formData.append('illustrations', file);
     });
 
-    const bookAddressLeft = document.querySelector('#book-address-left').value;
-    const bookAddressRight = document.querySelector('#book-address-right').value;
+    const bookAddressLeft = document.getElementById('book-address-left').value;
+    const bookAddressRight = document.getElementById('book-address-right').value;
 
     formData.append('text1_path', bookAddressLeft);
     formData.append('text2_path', bookAddressRight);
@@ -1076,8 +1076,8 @@ function uploadIllustrations () {
 
 function openIllustrationsRenamingPanel (bookAddressLeft = null, bookAddressRight = null) {
     closeExplorer('both');
-    bookAddressLeft = bookAddressLeft ? bookAddressLeft : document.querySelector('#book-address-left').value;
-    bookAddressRight = bookAddressRight ? bookAddressRight : document.querySelector('#book-address-right').value;
+    bookAddressLeft = bookAddressLeft ? bookAddressLeft : document.getElementById('book-address-left').value;
+    bookAddressRight = bookAddressRight ? bookAddressRight : document.getElementById('book-address-right').value;
 
     $.ajax({
         url: '/open_illustrations_renaming_panel',
@@ -1199,8 +1199,8 @@ function renameIllustrations () {
         },
         contentType: 'application/json;charset=UTF-8',
         data: JSON.stringify({
-            text1_path: document.querySelector('#book-address-left').value,
-            text2_path: document.querySelector('#book-address-right').value,
+            text1_path: document.getElementById('book-address-left').value,
+            text2_path: document.getElementById('book-address-right').value,
             renaming: Object.assign({}, illustrationRenaming),
         }),
         success: function (response) {
