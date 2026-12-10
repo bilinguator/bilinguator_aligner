@@ -290,8 +290,8 @@ function rerenderAllByTexts (paragraph = null, page = null, focus = false) {
 }
 
 
-function fixTextAreas(targetParagraph) {
-    function fixTextareaSize(textarea) {
+function fixTextAreas (targetParagraph) {
+    function fixTextareaSize (textarea) {
         textarea.style.height = '0px';
         textarea.style.height = textarea.scrollHeight + 2 + 'px';
     }
@@ -388,6 +388,18 @@ function makePaginationArrowsFunctional () {
 makePaginationArrowsFunctional();
 
 
+// function makeLanguagesDropdownListsFunctionalInBilingualMode () {
+//     ['left', 'right'].forEach((side) => {
+//         const languagesDropdownList = document.getElementById('languages-dropdown-list-' + side);
+//         languagesDropdownList.addEventListener('change', () => {
+//             fixTextAreas();
+//         });
+//     });
+// }
+
+// makeLanguagesDropdownListsFunctionalInBilingualMode();
+
+
 function getCurrentTextFromBilingualMode (side) {
     return Array.from(document.querySelectorAll('.paragraph-' + side))
         .map(element => element.value)
@@ -427,6 +439,8 @@ function getFullTextFromBilingualMode (side) {
 
 document.querySelector('.page-number').addEventListener('keydown', (event) => {
     if (event.code === 'Enter') {
+        event.preventDefault();
+        event.stopPropagation();
         goToPage(parseInt(event.target.value));
     }
 });

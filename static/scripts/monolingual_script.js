@@ -2088,6 +2088,26 @@ function makeMonolingualPanelButtonsFunctional () {
 makeMonolingualPanelButtonsFunctional();
 
 
+function makeLanguagesDropdownListsFunctionalInMonolingualMode () {
+    ['left', 'right'].forEach((side) => {
+        const languagesDropdownList = document.getElementById('languages-dropdown-list-' + side);
+        languagesDropdownList.addEventListener('change', () => {
+            if (sessionStorage.sidebarTemplate === 'statistics') {
+                updateLanguageNamesInSidebar();
+                updateLanguageAlphabet();
+            }
+
+            if (sessionStorage.sidebarTemplate === 'quotation_marks') {
+                updateLanguageNamesInSidebar();
+                updateLanguageQuotationMarks();
+            }
+        });
+    });
+}
+
+makeLanguagesDropdownListsFunctionalInMonolingualMode();
+
+
 function syncSearchReplaceWithSession () {
     const searchInput = document.getElementById('search-input');
     if (searchInput) {

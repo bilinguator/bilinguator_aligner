@@ -885,20 +885,12 @@
                 const langParamName = 'lang' + (side === 'left' ? '1' : '2');
                 setURLParameter(langParamName, languagesDropdownList.value);
 
-                const mode = getMode();
-
-                if (mode === 2) {
-                    fixTextAreas();
-                } else if (mode === 1) {
-                    if (sessionStorage.sidebarTemplate === 'statistics') {
-                        updateLanguageNamesInSidebar();
-                        updateLanguageAlphabet();
-                    }
-
-                    if (sessionStorage.sidebarTemplate === 'quotation_marks') {
-                        updateLanguageNamesInSidebar();
-                        updateLanguageQuotationMarks();
-                    }
+                if (getMode() === 2) {
+                    document.fonts.ready.then(() => {
+                        requestAnimationFrame(() => {
+                            fixTextAreas();
+                        });
+                    });
                 }
             });
         });
@@ -1666,8 +1658,15 @@
                 insertTextToParagraph(switchCase(getSelectedText()), document.activeElement, true);
             }
             
-            if (event.code === 'Enter' && !event.repeat) {
-                if (getMode() === 2) {
+            if ((event.code === 'Enter') && !event.repeat && (getMode() === 2)) {
+                const activeElement = document.activeElement;
+                const targetElement = event.target;
+
+                if (targetElement?.closest?.('.page-number') || activeElement?.closest?.('.page-number')) {
+                    return;
+                }
+
+                if (activeElement && activeElement.classList.contains('paragraph')) {
                     event.preventDefault();
                     splitParagraph();
                 }
