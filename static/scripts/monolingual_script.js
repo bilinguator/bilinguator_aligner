@@ -174,6 +174,7 @@ function applyToSelection (foo, ...args) {
 
     updateSearchCount();
     updateParagraphsCount();
+    enableMonolingualChangeStatus();
 }
 
 
